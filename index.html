@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Saathi | انگریزی ساتھی</title>
+<meta name="theme-color" content="#14233B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14233B;--coral:#FF655A;--cream:#FFF8EF;--lav:#EAE1FF;--green:#116344;--blue:#173F9B}
+*{box-sizing:border-box}
+body{margin:0;background:#F2EDE7;color:var(--navy);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",system-ui,sans-serif;line-height:2}
+.en{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25}
+.app{max-width:760px;margin:auto;min-height:100dvh;background:var(--cream);display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:1.3rem}
+header small{color:#cfd8e6;display:block;font-size:.8rem}
+.hide{display:none!important}
+.hero{background:var(--coral);padding:28px 22px;border-radius:0 0 28px 28px}
+.hero h2{margin:0;font-size:1.7rem;line-height:1.8}
+.hero .en{font-size:1.1rem;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
+.tile{background:#fff;border:2px solid var(--navy);border-radius:20px;box-shadow:4px 4px 0 var(--navy);padding:18px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.tile .ic{font-size:2.8rem;display:block;line-height:1.3}
+.tile b{display:block;font-family:system-ui,sans-serif;font-size:1.02rem;margin-top:4px;direction:ltr}
+.tile span.u{display:block;font-size:.9rem}
+.tile .done{color:var(--green);font-size:.85rem}
+.bar{height:12px;background:#DDD4E9;margin:16px 20px 0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.top{display:flex;justify-content:space-between;padding:12px 20px 0;font-size:.9rem;font-weight:700}
+.card{margin:16px 20px;background:#fff;border:2px solid var(--navy);border-radius:22px;padding:22px 18px;box-shadow:5px 6px 0 #14233B22}
+.card .big{font-size:clamp(1.7rem,6.5vw,2.5rem);font-weight:850;color:var(--blue);letter-spacing:-.02em}
+.ins{background:#FFF0D5;border-right:6px solid #D48D17;border-radius:13px 0 0 13px;padding:6px 14px;margin:16px 0 4px;font-size:1.05rem}
+.tr{color:#4B5870;font-size:.95rem;margin:6px 0 0}
+.btn{font:inherit;cursor:pointer;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font-weight:800;padding:8px 20px;min-height:50px}
+.btn.p{background:var(--coral)}
+.btn:disabled{opacity:.4}
+.listen{margin-top:12px;font-size:1.05rem}
+.choice{display:block;width:100%;text-align:left;direction:ltr;background:#fff;border:2px solid #B5BED0;border-radius:14px;padding:14px 16px;margin-top:12px;cursor:pointer;font-family:system-ui,sans-serif;font-size:1.15rem;font-weight:700;color:var(--blue);min-height:64px}
+.choice.sel{background:var(--lav);border-color:var(--blue)}
+.choice small{display:block;direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;font-weight:400;color:#4B5870;font-size:.9rem;margin-top:2px}
+textarea{width:100%;min-height:80px;border:2px solid #B5BED0;border-radius:12px;padding:10px;font:1.05rem system-ui,sans-serif;direction:ltr;margin-top:10px}
+.nav{display:flex;gap:10px;padding:0 20px 20px;margin-top:auto}
+.nav .btn{flex:1}
+.ok{color:var(--green);font-weight:700;margin-top:10px}
+.sum{list-style:none;padding:0;margin:14px 0}
+.sum li{padding:10px 0;border-bottom:1px solid #eee}
+.sum .en{font-weight:800;color:var(--blue);font-size:1.1rem}
+.stars{font-size:2.6rem;text-align:center}
+.back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;font-size:1rem}
+.dots{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0;direction:ltr}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--navy);background:#fff;font:700 .78rem system-ui,sans-serif;cursor:pointer;color:var(--navy)}
+.dot.cur{background:var(--coral)}.dot.ok{background:#D8F5E7;border-color:var(--green)}
+.bad{color:#B72D31;font-weight:700;margin-top:10px}
+.hr{font-size:1.1rem;font-weight:800;color:#4B5870}
+.q{font-size:1.5rem;line-height:2;margin:8px 0}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;z-index:9;font-size:1rem;display:none}
+.ur-b{margin-top:12px;margin-inline-start:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><h1>English Saathi · انگریزی ساتھی</h1><small>ہر دن تھوڑی انگریزی، آسانی سے۔</small></div>
+  <button class="back hide" id="home-btn">🏠 ہوم</button>
+</header>
+
+<section id="home">
+  <div class="hero"><h2>آج کی انگریزی شروع کریں</h2><div class="en">Your next little victory starts here.</div></div>
+  <div style="padding:20px 20px 0"><div id="stats" style="display:flex;gap:18px;justify-content:center;font-size:1.3rem;font-weight:800;margin-bottom:14px"></div>
+  <button class="btn p" id="go" style="width:100%;font-size:1.3rem;min-height:68px"></button>
+  <button class="btn" id="install" style="width:100%;margin-top:12px;min-height:56px;font-size:1.05rem">📲 فون پر انسٹال کریں</button>
+  <button class="btn" id="dailybtn" style="width:100%;margin-top:12px;min-height:60px;font-size:1.15rem"></button></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="learn" class="hide" style="display:flex;flex-direction:column;flex:1">
+  <div class="top"><span id="name"></span><span id="count" class="en"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="card" id="card"></div>
+  <div class="nav"><button class="btn" id="prev">→ پچھلا</button><button class="btn p" id="next">اگلا ←</button></div>
+</section>
+<section id="daily" class="hide" style="flex:1;flex-direction:column">
+  <div class="top"><span>📅 آج کے کام</span><span id="dcount" class="en"></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="bar"><i id="dfill"></i></div>
+  <div class="card" id="dcard"></div>
+  <div class="nav"><button class="btn" id="dprev">→ پچھلا</button><button class="btn p" id="dnext">اگلا ←</button></div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+// ---- Content: 14 everyday adventures. Each scene: English prompt, Urdu translation, Urdu instruction, 2 English answers with Urdu meaning.
+const A=[
+{id:'keys',ic:'🔑',en:'Lost keys',ur:'گمشدہ چابیاں',sc:[
+ {en:"You are leaving, but your keys are missing. What do you say?",ur:"آپ باہر جا رہے ہیں، مگر چابیاں نہیں مل رہیں۔",ins:"اپنا مسئلہ بتائیں۔",c:[["I can't find my keys.","میری چابیاں نہیں مل رہیں۔"],["Where are my keys?","میری چابیاں کہاں ہیں؟"]]},
+ {en:"Could the keys be on the table?",ur:"کیا چابیاں میز پر ہو سکتی ہیں؟",ins:"پہلی جگہ دیکھیں۔",c:[["They might be on the table.","وہ شاید میز پر ہوں۔"],["Let me check the table.","مجھے میز دیکھنے دیں۔"]]},
+ {en:"The keys are not there. Where do you look next?",ur:"چابیاں وہاں نہیں ہیں۔ اب کہاں دیکھیں گے؟",ins:"اگلی جگہ بتائیں۔",c:[["I'll check my bag.","میں اپنا بیگ دیکھتی ہوں۔"],["I'll look in my coat pocket.","میں کوٹ کی جیب میں دیکھتی ہوں۔"]]},
+ {en:"You find your keys. What do you say?",ur:"آپ کو چابیاں مل گئیں۔",ins:"خوشی کا اظہار کریں۔",c:[["I found them!","مجھے مل گئیں!"],["Here they are!","یہ رہیں!"]]},
+ {en:"Are you ready to leave?",ur:"کیا آپ جانے کے لیے تیار ہیں؟",ins:"بتائیں کہ آپ تیار ہیں۔",c:[["I'm ready to go.","میں جانے کے لیے تیار ہوں۔"],["Let's go!","چلیں!"]]},
+ {en:"Next time, where will you put your keys?",ur:"اگلی بار چابیاں کہاں رکھیں گے؟",ins:"ایک آسان عادت چنیں۔",c:[["I'll put them near the door.","میں انہیں دروازے کے پاس رکھوں گی۔"],["I'll keep them in my bag.","میں انہیں بیگ میں رکھوں گی۔"]]}
+]},
+{id:'guest',ic:'🥤',en:'A guest',ur:'مہمان آیا',sc:[
+ {en:"Your guest is thirsty. What do you say?",ur:"آپ کے مہمان کو پیاس لگی ہے۔",ins:"مہمان سے پوچھیں۔",c:[["Would you like a drink?","کیا آپ کچھ پئیں گے؟"],["Can I get you something to drink?","کیا میں آپ کے لیے کچھ لاؤں؟"]]},
+ {en:"Your guest says: “Just water, please.” What do you need?",ur:"مہمان کہتا ہے: ”بس پانی، پلیز۔“",ins:"بتائیں آپ کو کیا چاہیے۔",c:[["I need a glass of water.","مجھے ایک گلاس پانی چاہیے۔"],["I need some water.","مجھے کچھ پانی چاہیے۔"]]},
+ {en:"Do they want still or sparkling water?",ur:"سادہ پانی یا سوڈا والا پانی؟",ins:"مہمان کی پسند پوچھیں۔",c:[["Would you like still water?","کیا آپ سادہ پانی لیں گے؟"],["Would you prefer sparkling water?","کیا آپ سوڈا والا پانی پسند کریں گے؟"]]},
+ {en:"You have the right water. What do you say?",ur:"آپ کے پاس صحیح پانی ہے۔",ins:"پانی پیش کریں۔",c:[["Here you go.","یہ لیجیے۔"],["Here is your water.","یہ آپ کا پانی ہے۔"]]},
+ {en:"Oh no! You spilled some water. What now?",ur:"اوہ نہیں! پانی گر گیا۔",ins:"معذرت کریں اور حل بتائیں۔",c:[["I'm sorry. I'll clean it up.","معاف کیجیے۔ میں صاف کر دیتی ہوں۔"],["Don't worry. I'll get a towel.","فکر نہ کریں۔ میں تولیہ لاتی ہوں۔"]]},
+ {en:"Your guest says: “Thank you!” How do you reply?",ur:"مہمان کہتا ہے: ”شکریہ!“",ins:"خوش اخلاقی سے جواب دیں۔",c:[["You're welcome.","آپ کا خیر مقدم ہے۔"],["No problem. Enjoy your drink.","کوئی بات نہیں۔ مزے سے پیجیے۔"]]}
+]},
+{id:'cafe',ic:'☕',en:'At the café',ur:'کیفے میں',sc:[
+ {en:"You walk into a café. What would you like to order?",ur:"آپ کیفے میں داخل ہوئے۔",ins:"چائے اور کچھ کھانے کو مانگیں۔",c:[["Could I have a tea and a croissant, please?","کیا مجھے چائے اور کروسان مل سکتا ہے؟"],["I'd like a tea and a croissant, please.","مجھے چائے اور کروسان چاہیے، پلیز۔"]]},
+ {en:"You want to know the price.",ur:"آپ قیمت جاننا چاہتے ہیں۔",ins:"قیمت پوچھیں۔",c:[["How much is it altogether?","سب ملا کر کتنا ہوا؟"],["How much does that cost?","یہ کتنے کا ہے؟"]]},
+ {en:"“Sorry, we have no croissants left.” What do you say?",ur:"”معاف کیجیے، کروسان ختم ہو گئے۔“",ins:"نرمی سے کچھ اور مانگیں۔",c:[["That's okay. Could I have a muffin instead?","ٹھیک ہے۔ کیا مجھے مفن مل سکتا ہے؟"],["No problem. Do you have any toast?","کوئی بات نہیں۔ کیا ٹوسٹ ہے؟"]]},
+ {en:"You receive coffee instead of tea.",ur:"چائے کی جگہ کافی آ گئی۔",ins:"غلطی بتائیں۔",c:[["Excuse me, this isn't what I ordered.","معاف کیجیے، یہ میرا آرڈر نہیں ہے۔"],["Could you change it for tea, please?","کیا آپ اسے چائے سے بدل سکتے ہیں؟"]]},
+ {en:"How would you like to pay?",ur:"آپ کیسے ادائیگی کریں گے؟",ins:"کارڈ سے ادائیگی مانگیں۔",c:[["Can I pay by card, please?","کیا میں کارڈ سے ادا کر سکتی ہوں؟"],["Do you take contactless payments?","کیا آپ کانٹیکٹ لیس ادائیگی لیتے ہیں؟"]]},
+ {en:"Your bill has two muffins, but you had one.",ur:"بل میں دو مفن ہیں، آپ نے ایک لیا تھا۔",ins:"غلطی کی نشاندہی کریں۔",c:[["I think there's a mistake on the bill.","مجھے لگتا ہے بل میں غلطی ہے۔"],["I only ordered one muffin, not two.","میں نے صرف ایک مفن منگوایا تھا، دو نہیں۔"]]}
+]},
+{id:'parcel',ic:'📦',en:'Missing parcel',ur:'پارسل نہیں ملا',sc:[
+ {en:"Tracking says “Delivered”, but there is no parcel.",ur:"ٹریکنگ میں ”ڈیلیور“ لکھا ہے، مگر پارسل نہیں ہے۔",ins:"مسئلہ سادہ لفظوں میں بتائیں۔",c:[["My parcel hasn't arrived.","میرا پارسل نہیں آیا۔"],["It says delivered, but I can't find it.","ڈیلیور لکھا ہے، مگر مجھے نہیں مل رہا۔"]]},
+ {en:"Your neighbour opens the door. What do you ask?",ur:"پڑوسی نے دروازہ کھولا۔",ins:"شائستگی سے پوچھیں۔",c:[["Did a parcel arrive for me?","کیا میرے لیے کوئی پارسل آیا؟"],["Have you seen a parcel with my name on it?","کیا آپ نے میرے نام کا پارسل دیکھا؟"]]},
+ {en:"The photo shows a different door. What do you think?",ur:"تصویر میں کوئی اور دروازہ ہے۔",ins:"اپنا اندازہ بتائیں۔",c:[["I think it was delivered to the wrong address.","میرا خیال ہے غلط پتے پر گیا۔"],["It may be at another house.","شاید کسی اور گھر میں ہو۔"]]},
+ {en:"You contact customer support. What do you say?",ur:"آپ کسٹمر سپورٹ سے رابطہ کرتے ہیں۔",ins:"ایک جملے میں مسئلہ بتائیں۔",c:[["My parcel says delivered, but I haven't received it.","پارسل ڈیلیور لکھا ہے، مگر مجھے نہیں ملا۔"],["Could you help me find my missing parcel?","کیا آپ میرا گمشدہ پارسل ڈھونڈنے میں مدد کریں گے؟"]]},
+ {en:"Support confirms it went to the wrong address.",ur:"سپورٹ نے غلط پتے کی تصدیق کی۔",ins:"حل مانگیں۔",c:[["Could you arrange another delivery, please?","کیا آپ دوبارہ ڈیلیوری کروا سکتے ہیں؟"],["Could you tell me when it will be delivered?","کیا آپ بتا سکتے ہیں یہ کب پہنچے گا؟"]]},
+ {en:"A new delivery is arranged. How do you finish?",ur:"نئی ڈیلیوری طے ہو گئی۔",ins:"شکریہ ادا کریں۔",c:[["Thank you for sorting this out.","یہ مسئلہ حل کرنے کا شکریہ۔"],["That works for me. Thanks for your help!","یہ میرے لیے ٹھیک ہے۔ مدد کا شکریہ!"]]}
+]},
+{id:'bus',ic:'🚌',en:'Wrong bus',ur:'غلط بس',sc:[
+ {en:"The road looks unfamiliar. What do you ask the driver?",ur:"راستہ انجان لگ رہا ہے۔",ins:"ڈرائیور سے منزل پوچھیں۔",c:[["Excuse me, does this bus go to the town centre?","معاف کیجیے، کیا یہ بس شہر کے مرکز جاتی ہے؟"],["Am I on the right bus for the town centre?","کیا میں شہر کے مرکز کی صحیح بس میں ہوں؟"]]},
+ {en:"“No, this bus goes to the hospital.” What do you say?",ur:"”نہیں، یہ بس ہسپتال جاتی ہے۔“",ins:"غلطی مان لیں۔",c:[["Oh, I think I got on the wrong bus.","اوہ، میں غلط بس میں چڑھ گئی۔"],["Sorry, I made a mistake.","معاف کیجیے، مجھ سے غلطی ہو گئی۔"]]},
+ {en:"“Do you need help?” What do you say?",ur:"”کیا آپ کو مدد چاہیے؟“",ins:"راستہ پوچھیں۔",c:[["Yes, how can I get to the town centre?","جی ہاں، میں شہر کے مرکز کیسے جاؤں؟"],["Which bus should I take instead?","اس کے بجائے کون سی بس لوں؟"]]},
+ {en:"“Take the number 5 bus across the road.”",ur:"”سڑک کے پار نمبر 5 بس لیں۔“",ins:"نمبر کی تصدیق کریں۔",c:[["The number 5 bus, is that right?","نمبر 5 بس، ٹھیک ہے نا؟"],["Does the number 5 go to the town centre?","کیا نمبر 5 شہر کے مرکز جاتی ہے؟"]]},
+ {en:"The right bus comes. How long is the journey?",ur:"صحیح بس آ گئی۔ سفر کتنا لمبا ہے؟",ins:"وقت پوچھیں۔",c:[["How long does it take to reach the town centre?","شہر کے مرکز پہنچنے میں کتنا وقت لگتا ہے؟"],["Will it take long to get there?","کیا وہاں پہنچنے میں دیر لگے گی؟"]]},
+ {en:"You reach the town centre. How do you finish?",ur:"آپ شہر کے مرکز پہنچ گئے۔",ins:"شکریہ کہہ کر ختم کریں۔",c:[["Thanks, have a nice day!","شکریہ، آپ کا دن اچھا گزرے!"],["Thank you for your help!","مدد کا شکریہ!"]]}
+]},
+{id:'shop',ic:'🛒',en:'Wrong price',ur:'قیمت غلط ہے',sc:[
+ {en:"The shelf says £4, but the screen says £6.",ur:"شیلف پر £4 ہے، مگر اسکرین پر £6۔",ins:"قیمت کی غلطی بتائیں۔",c:[["I think there is a mistake with the price.","مجھے لگتا ہے قیمت میں غلطی ہے۔"],["Excuse me, could we check the price?","معاف کیجیے، کیا ہم قیمت چیک کر سکتے ہیں؟"]]},
+ {en:"The cashier asks: “Which item is it?”",ur:"کیشیئر پوچھتا ہے: ”کون سی چیز؟“",ins:"چیز کی طرف اشارہ کریں۔",c:[["It's this bottle of shampoo.","یہ شیمپو کی بوتل ہے۔"],["This one, the blue bottle.","یہ والی، نیلی بوتل۔"]]},
+ {en:"“You're right. It should be £4.” What do you say?",ur:"”آپ ٹھیک کہتے ہیں۔ یہ £4 ہونا چاہیے۔“",ins:"شکریہ ادا کریں۔",c:[["Thank you for checking.","چیک کرنے کا شکریہ۔"],["I appreciate your help.","آپ کی مدد کی قدر کرتی ہوں۔"]]},
+ {en:"“Card or cash?” You want to pay by card.",ur:"”کارڈ یا نقد؟“",ins:"کارڈ سے ادائیگی بتائیں۔",c:[["Card, please.","کارڈ، پلیز۔"],["Can I pay by card, please?","کیا میں کارڈ سے ادا کر سکتی ہوں؟"]]},
+ {en:"“Would you like a receipt?”",ur:"”کیا آپ کو رسید چاہیے؟“",ins:"رسید مانگیں۔",c:[["Could I have the receipt, please?","کیا مجھے رسید مل سکتی ہے؟"],["Yes, please. I'd like a receipt.","جی ہاں۔ مجھے رسید چاہیے۔"]]},
+ {en:"The cashier hands you your bag. How do you finish?",ur:"کیشیئر آپ کو تھیلا دیتا ہے۔",ins:"خوش اخلاقی سے ختم کریں۔",c:[["Thanks for your help. Have a nice day!","مدد کا شکریہ۔ آپ کا دن اچھا گزرے!"],["Thank you. Have a good afternoon!","شکریہ۔ دوپہر اچھی گزرے!"]]}
+]}
+,{id:'noise',ic:'🎵',en:'Loud music',ur:'پڑوسی کی موسیقی',sc:[
+ {en:"It is ten at night. Loud music comes from next door.",ur:"رات کے دس بجے ہیں۔ ساتھ والے گھر سے تیز موسیقی آ رہی ہے۔",ins:"بتائیں آپ کیا سن رہی ہیں۔",c:[["I can hear loud music from next door.","مجھے ساتھ والے گھر سے تیز موسیقی سنائی دے رہی ہے۔"],["The music next door is quite loud.","ساتھ والے گھر کی موسیقی کافی تیز ہے۔"]]},
+ {en:"Your neighbour opens the door. How do you begin?",ur:"پڑوسی نے دروازہ کھولا۔",ins:"نرمی سے بات شروع کریں۔",c:[["Hi, sorry to bother you.","ہیلو، تنگ کرنے پر معذرت۔"],["Hello, have you got a moment?","ہیلو، کیا آپ کے پاس ایک منٹ ہے؟"]]},
+ {en:"How do you ask them to lower the volume?",ur:"آواز کم کرنے کو کیسے کہیں گی؟",ins:"شائستہ درخواست کریں۔",c:[["Could you turn the music down a little, please?","کیا آپ موسیقی تھوڑی کم کر سکتے ہیں؟"],["Would you mind lowering the volume, please?","کیا آپ آواز کم کر دیں گے؟"]]},
+ {en:"“Is it keeping you awake?”",ur:"”کیا یہ آپ کو جگا رہی ہے؟“",ins:"اپنی وجہ بتائیں۔",c:[["Yes, I can't get to sleep.","جی ہاں، مجھے نیند نہیں آ رہی۔"],["Yes, I need to get up early tomorrow.","جی ہاں، مجھے کل جلدی اٹھنا ہے۔"]]},
+ {en:"“I can turn it down now.” What do you say?",ur:"”میں ابھی آواز کم کر دیتا ہوں۔“",ins:"شکریہ ادا کریں۔",c:[["That would really help, thank you.","اس سے واقعی مدد ملے گی، شکریہ۔"],["I appreciate that. Thank you very much.","میں اس کی قدر کرتی ہوں۔ بہت شکریہ۔"]]},
+ {en:"How do you end the conversation?",ur:"بات کیسے ختم کریں گی؟",ins:"خوش دلی سے ختم کریں۔",c:[["Thanks for understanding. Good night!","سمجھنے کا شکریہ۔ شب بخیر!"],["Thanks for being considerate. Have a good evening!","خیال کرنے کا شکریہ۔ شام اچھی گزرے!"]]}
+]},
+{id:'laundry',ic:'🧺',en:'Laundrette',ur:'لانڈری',sc:[
+ {en:"You arrive at the laundrette. A machine has a green light.",ur:"آپ لانڈری پہنچیں۔ ایک مشین پر سبز بتی ہے۔",ins:"پوچھیں کہ مشین خالی ہے؟",c:[["Is this washing machine free?","کیا یہ واشنگ مشین خالی ہے؟"],["Can I use this machine?","کیا میں یہ مشین استعمال کر سکتی ہوں؟"]]},
+ {en:"Your clothes need a gentle wash.",ur:"آپ کے کپڑوں کو ہلکی دھلائی چاہیے۔",ins:"مناسب پروگرام پوچھیں۔",c:[["Which setting is best for delicate clothes?","نازک کپڑوں کے لیے کون سی سیٹنگ بہتر ہے؟"],["Can you help me choose a gentle cycle?","کیا آپ ہلکا سائیکل چننے میں مدد کریں گے؟"]]},
+ {en:"The machine stops and shows “Door open”.",ur:"مشین رک گئی اور ”Door open“ دکھا رہی ہے۔",ins:"بتائیں کیا ہوا۔",c:[["The machine has stopped.","مشین رک گئی ہے۔"],["It says the door is open.","لکھا ہے دروازہ کھلا ہے۔"]]},
+ {en:"You closed the door, but the error is still there.",ur:"آپ نے دروازہ بند کیا، مگر خرابی اب بھی ہے۔",ins:"بتائیں آپ نے کیا کوشش کی۔",c:[["I closed the door, but the error is still there.","میں نے دروازہ بند کیا، مگر خرابی اب بھی ہے۔"],["I tried closing it again, but it didn't help.","میں نے دوبارہ بند کیا، مگر فائدہ نہیں ہوا۔"]]},
+ {en:"How do you ask the attendant for help?",ur:"عملے سے مدد کیسے مانگیں؟",ins:"شائستگی سے کہیں۔",c:[["Could you take a look at this machine?","کیا آپ اس مشین کو دیکھ لیں گے؟"],["Could you help me with this problem?","کیا آپ اس مسئلے میں مدد کریں گے؟"]]},
+ {en:"They offer another machine. What do you say?",ur:"وہ دوسری مشین دیتے ہیں۔",ins:"پیشکش قبول کریں۔",c:[["I'll use the other machine, thanks.","میں دوسری مشین استعمال کروں گی، شکریہ۔"],["That sounds good. I'll move my clothes.","ٹھیک ہے۔ میں کپڑے منتقل کر دیتی ہوں۔"]]}
+]},
+{id:'bike',ic:'🚲',en:'Flat tyre',ur:'پنکچر',sc:[
+ {en:"Your bike has a flat tyre. You enter a bike shop.",ur:"آپ کی سائیکل پنکچر ہے۔ آپ دکان میں گئیں۔",ins:"مسئلہ بتائیں۔",c:[["My bike has a flat tyre.","میری سائیکل کا ٹائر پنکچر ہے۔"],["Excuse me, I have a flat tyre.","معاف کیجیے، میرا ٹائر پنکچر ہے۔"]]},
+ {en:"“Which tyre is flat?”",ur:"”کون سا ٹائر پنکچر ہے؟“",ins:"ٹائر کی جگہ بتائیں۔",c:[["The back tyre is flat.","پچھلا ٹائر پنکچر ہے۔"],["It's the back tyre.","یہ پچھلا ٹائر ہے۔"]]},
+ {en:"“Do you need the bike today?”",ur:"”کیا آپ کو آج سائیکل چاہیے؟“",ins:"اپنی ضرورت بتائیں۔",c:[["Yes, I need it this afternoon.","جی ہاں، مجھے آج دوپہر کو چاہیے۔"],["Yes, I need my bike before this evening.","جی ہاں، مجھے شام سے پہلے چاہیے۔"]]},
+ {en:"“It will take thirty minutes. Is that okay?”",ur:"”تیس منٹ لگیں گے۔ ٹھیک ہے؟“",ins:"وقت کی تصدیق کریں۔",c:[["Yes, that works for me.","جی ہاں، یہ ٹھیک ہے۔"],["Yes, I can wait half an hour.","جی ہاں، میں آدھا گھنٹہ انتظار کر سکتی ہوں۔"]]},
+ {en:"“It will cost fifteen pounds. Shall I go ahead?”",ur:"”پندرہ پاؤنڈ لگیں گے۔ شروع کروں؟“",ins:"فیصلہ کریں۔",c:[["Yes, please go ahead.","جی ہاں، شروع کر دیجیے۔"],["Yes, fifteen pounds is okay.","جی ہاں، پندرہ پاؤنڈ ٹھیک ہیں۔"]]},
+ {en:"Your bike is ready. How do you end?",ur:"سائیکل تیار ہے۔",ins:"شکریہ ادا کریں۔",c:[["That's great. Thanks for your help!","بہت اچھا۔ مدد کا شکریہ!"],["Everything looks good. Have a nice day!","سب ٹھیک لگ رہا ہے۔ آپ کا دن اچھا گزرے!"]]}
+]}
+
+,{id:'late',ic:'⏰',en:'Running late',ur:'دیر ہو گئی',sc:[
+ {en:"You're running late. What do you say?",ur:"آپ کو دیر ہو رہی ہے۔",ins:"اپنی صورتحال بتائیں۔",c:[["I'm running late!","مجھے دیر ہو رہی ہے!"],["I need to leave now.","مجھے ابھی نکلنا ہے۔"]]},
+ {en:"Your phone is missing. What do you say?",ur:"آپ کا فون نہیں مل رہا۔",ins:"مسئلہ بتائیں۔",c:[["I can't find my phone.","مجھے اپنا فون نہیں مل رہا۔"],["Where is my phone?","میرا فون کہاں ہے؟"]]},
+ {en:"Where did you last see your phone?",ur:"آپ نے فون آخری بار کہاں دیکھا؟",ins:"اندازہ لگائیں۔",c:[["I left it on the table.","میں نے اسے میز پر چھوڑا تھا۔"],["It might be in my bag.","شاید یہ میرے بیگ میں ہو۔"]]},
+ {en:"You find your phone. What do you say?",ur:"آپ کو فون مل گیا۔",ins:"خوشی ظاہر کریں۔",c:[["I found it!","مجھے مل گیا!"],["Here it is!","یہ رہا!"]]},
+ {en:"It is raining outside. What will you do?",ur:"باہر بارش ہو رہی ہے۔",ins:"حل بتائیں۔",c:[["I'll take an umbrella.","میں چھتری لے لوں گی۔"],["I'll wear a raincoat.","میں برساتی پہن لوں گی۔"]]},
+ {en:"You may be late. What message can you send?",ur:"آپ کو دیر ہو سکتی ہے۔ کیا پیغام بھیجیں؟",ins:"شائستگی سے اطلاع دیں۔",c:[["Sorry, I'm running a little late.","معذرت، مجھے تھوڑی دیر ہو رہی ہے۔"],["I'll be there soon.","میں جلد پہنچ جاؤں گی۔"]]}
+]},
+{id:'meet',ic:'📍',en:'Meeting a friend',ur:'سہیلی سے ملنا',sc:[
+ {en:"Your friend calls: “Where are you?”",ur:"آپ کی سہیلی پوچھتی ہے: ”تم کہاں ہو؟“",ins:"اپنی جگہ بتائیں۔",c:[["I'm near the train station.","میں ریلوے اسٹیشن کے پاس ہوں۔"],["I'm outside the library.","میں لائبریری کے باہر ہوں۔"]]},
+ {en:"You need to know the time. What do you ask?",ur:"آپ کو وقت جاننا ہے۔",ins:"وقت پوچھیں۔",c:[["What time is it?","کیا وقت ہوا ہے؟"],["Do you have the time?","کیا آپ کے پاس وقت ہے؟"]]},
+ {en:"The clock says 8:30. What do you say?",ur:"گھڑی میں ساڑھے آٹھ بجے ہیں۔",ins:"وقت انگریزی میں بتائیں۔",c:[["It's eight thirty.","آٹھ تیس ہوئے ہیں۔"],["It's half past eight.","ساڑھے آٹھ بجے ہیں۔"]]},
+ {en:"Dark clouds appear. What is the weather like?",ur:"کالے بادل آ گئے۔",ins:"موسم بتائیں۔",c:[["It's cloudy.","بادل چھائے ہیں۔"],["It looks like rain.","لگتا ہے بارش ہو گی۔"]]},
+ {en:"Your friend can arrive at nine. What do you say?",ur:"آپ کی سہیلی نو بجے پہنچ سکتی ہے۔",ins:"وقت پکا کریں۔",c:[["Let's meet at nine.","نو بجے ملتے ہیں۔"],["See you at nine o'clock.","نو بجے ملتے ہیں۔"]]},
+ {en:"It starts raining. What do you tell your friend?",ur:"بارش شروع ہو گئی۔",ins:"جگہ بدلنے کا کہیں۔",c:[["It's raining. I'll wait inside.","بارش ہو رہی ہے۔ میں اندر انتظار کروں گی۔"],["Let's meet in the café instead.","چلیں کیفے میں ملتے ہیں۔"]]}
+]},
+{id:'class',ic:'🏺',en:'First class',ur:'پہلی کلاس',sc:[
+ {en:"You arrive at a pottery workshop. How do you greet the group?",ur:"آپ مٹی کے برتنوں کی کلاس میں پہنچیں۔",ins:"سب کو سلام کریں۔",c:[["Hi, everyone! I'm new here.","سب کو ہیلو! میں یہاں نئی ہوں۔"],["Hello! It's my first time at this workshop.","ہیلو! یہ اس ورکشاپ میں میری پہلی بار ہے۔"]]},
+ {en:"Someone sits next to you. How do you start talking?",ur:"کوئی آپ کے ساتھ بیٹھتی ہے۔",ins:"سوال پوچھیں۔",c:[["Is this your first time here?","کیا یہ آپ کی پہلی بار ہے؟"],["Have you done pottery before?","کیا آپ نے پہلے مٹی کے برتن بنائے ہیں؟"]]},
+ {en:"“Why did you join?” What do you say?",ur:"”آپ نے کیوں شمولیت کی؟“",ins:"وجہ بتائیں۔",c:[["I wanted to try something new.","میں کچھ نیا آزمانا چاہتی تھی۔"],["I thought it would be fun.","میں نے سوچا یہ مزے کا ہو گا۔"]]},
+ {en:"The teacher explains too quickly. What do you say?",ur:"استاد بہت تیز بتا رہی ہے۔",ins:"آہستہ کہنے کو کہیں۔",c:[["Could you say that a little more slowly?","کیا آپ ذرا آہستہ کہہ سکتی ہیں؟"],["Sorry, could you repeat the last step?","معاف کیجیے، کیا آخری مرحلہ دہرا سکتی ہیں؟"]]},
+ {en:"Someone says: “That looks really good!”",ur:"کوئی کہتی ہے: ”یہ بہت اچھا لگ رہا ہے!“",ins:"تعریف کا جواب دیں۔",c:[["Thank you! I'm quite pleased with it.","شکریہ! میں اس سے کافی خوش ہوں۔"],["That's kind of you to say. Thanks!","آپ کی مہربانی۔ شکریہ!"]]},
+ {en:"The class ends. How do you say goodbye?",ur:"کلاس ختم ہو گئی۔",ins:"خدا حافظ کہیں۔",c:[["I really enjoyed this. See you next time!","مجھے بہت مزہ آیا۔ اگلی بار ملیں گے!"],["Would you like to come back next week?","کیا آپ اگلے ہفتے آنا چاہیں گی؟"]]}
+]},
+{id:'ticket',ic:'🎫',en:'Ticket machine',ur:'ٹکٹ مشین',sc:[
+ {en:"The machine took your money, but no ticket came out.",ur:"مشین نے پیسے لے لیے، مگر ٹکٹ نہیں نکلا۔",ins:"مسئلہ بتائیں۔",c:[["The machine took my money, but I didn't get a ticket.","مشین نے میرے پیسے لے لیے، مگر ٹکٹ نہیں ملا۔"],["I paid, but no ticket came out.","میں نے ادا کیا، مگر ٹکٹ نہیں نکلا۔"]]},
+ {en:"“Did you pay by card or cash?”",ur:"”آپ نے کارڈ سے ادا کیا یا نقد؟“",ins:"ادائیگی کا طریقہ بتائیں۔",c:[["I paid by card.","میں نے کارڈ سے ادا کیا۔"],["I used my bank card.","میں نے اپنا بینک کارڈ استعمال کیا۔"]]},
+ {en:"“Do you have proof of payment?”",ur:"”کیا آپ کے پاس ادائیگی کا ثبوت ہے؟“",ins:"ثبوت دکھانے کی پیشکش کریں۔",c:[["Yes, I can show you the payment on my phone.","جی ہاں، میں فون پر ادائیگی دکھا سکتی ہوں۔"],["I have the transaction here.","میرے پاس لین دین یہاں ہے۔"]]},
+ {en:"“Where are you travelling to?”",ur:"”آپ کہاں جا رہی ہیں؟“",ins:"منزل بتائیں۔",c:[["I'm travelling to Brighton.","میں برائٹن جا رہی ہوں۔"],["I need a ticket to Brighton.","مجھے برائٹن کا ٹکٹ چاہیے۔"]]},
+ {en:"You have your ticket. You don't know the platform.",ur:"آپ کے پاس ٹکٹ ہے۔ پلیٹ فارم معلوم نہیں۔",ins:"پلیٹ فارم پوچھیں۔",c:[["Which platform does the train leave from?","ٹرین کس پلیٹ فارم سے جاتی ہے؟"],["Could you tell me the platform, please?","کیا آپ پلیٹ فارم بتا سکتی ہیں؟"]]},
+ {en:"“Platform four, at ten twenty.” You check.",ur:"”پلیٹ فارم چار، دس بج کر بیس منٹ۔“",ins:"دہرا کر تصدیق کریں۔",c:[["Platform four at ten twenty, is that right?","پلیٹ فارم چار، دس بج کر بیس منٹ، ٹھیک ہے؟"],["Just to check: platform four at ten twenty?","بس تصدیق کے لیے: پلیٹ فارم چار، دس بج کر بیس منٹ؟"]]}
+]},
+{id:'busstop',ic:'🚏',en:'Bus stop closed',ur:'بس اسٹاپ بند',sc:[
+ {en:"Your bus stop has a sign: “Stop closed today.”",ur:"آپ کے اسٹاپ پر لکھا ہے: ”آج اسٹاپ بند ہے۔“",ins:"جو دیکھا بتائیں۔",c:[["This bus stop is closed today.","یہ بس اسٹاپ آج بند ہے۔"],["I can't catch the bus here today.","میں آج یہاں سے بس نہیں لے سکتی۔"]]},
+ {en:"You see a transport worker. What do you ask?",ur:"آپ کو ٹرانسپورٹ کا ملازم نظر آتا ہے۔",ins:"جگہ پوچھیں۔",c:[["Excuse me, where is the temporary bus stop?","معاف کیجیے، عارضی بس اسٹاپ کہاں ہے؟"],["Where can I catch the bus today, please?","میں آج بس کہاں سے لوں؟"]]},
+ {en:"“Use the stop across the road.” You check.",ur:"”سڑک کے پار والا اسٹاپ استعمال کریں۔“",ins:"تصدیق کریں۔",c:[["Across the road, is that right?","سڑک کے پار، ٹھیک ہے؟"],["So I should cross the road?","تو مجھے سڑک پار کرنی ہے؟"]]},
+ {en:"You see two buses. How do you ask about the library?",ur:"دو بسیں آ رہی ہیں۔",ins:"لائبریری کے بارے میں پوچھیں۔",c:[["Does this bus go to the library?","کیا یہ بس لائبریری جاتی ہے؟"],["Is this the right bus for the library?","کیا یہ لائبریری کی صحیح بس ہے؟"]]},
+ {en:"You already have a ticket. What do you ask?",ur:"آپ کے پاس پہلے سے ٹکٹ ہے۔",ins:"ٹکٹ کے بارے میں پوچھیں۔",c:[["Can I use this ticket on this bus?","کیا میں یہ ٹکٹ اس بس میں استعمال کر سکتی ہوں؟"],["Is my ticket valid for this journey?","کیا میرا ٹکٹ اس سفر کے لیے درست ہے؟"]]},
+ {en:"The bus stops at Market Square. What do you say?",ur:"بس مارکیٹ اسکوائر پر رکتی ہے۔",ins:"شکریہ ادا کریں۔",c:[["Thank you for your help!","مدد کا شکریہ!"],["Thanks for letting me know.","بتانے کا شکریہ۔"]]}
+]}
+
+];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let prog=store.get('saathi-progress',{});   // {id:{step,answers,done}}
+let cur=null,step=0,ans={},finished=false,voice=null;
+
+function speak(t){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;
+  const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('en-gb'))||speechSynthesis.getVoices().find(x=>x.lang.startsWith('en'));
+  if(v)u.voice=v;speechSynthesis.speak(u);
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',5000)}
+function speakUr(text){
+  if(!('speechSynthesis'in window)){toast('اس ڈیوائس پر آواز دستیاب نہیں۔');return}
+  const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('ur'));
+  if(!v){toast('اس فون پر اردو آواز نہیں ہے۔ سیٹنگز میں اردو (ur-PK) آواز شامل کریں۔');return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=v.lang;u.voice=v;u.rate=.9;speechSynthesis.speak(u);
+}
+function urBtn(text){const b=el('button','btn ur-b','🔊 اردو');b.onclick=()=>speakUr(text);return b}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+
+function home(){
+  if('speechSynthesis'in window)speechSynthesis.cancel();
+  $('home').classList.remove('hide');$('learn').classList.add('hide');$('daily').classList.add('hide');$('daily').style.display='';$('home-btn').classList.add('hide');$('dailybtn').textContent='🕗 آج کے کام · '+dDone()+'/13';$('dailybtn').onclick=openDaily;showStats();
+  const nx=nextIdx();$('go').textContent=(prog[A[nx].id]&&prog[A[nx].id].step?'▶ جاری رکھیں · ':'▶ شروع کریں · ')+A[nx].ic+' '+A[nx].ur;$('go').onclick=()=>open(A[nx]);
+  const g=$('grid');g.replaceChildren();
+  A.forEach(a=>{
+    const p=prog[a.id]||{};
+    const t=el('button','tile');
+    t.append(el('span','ic',a.ic),el('b','',a.en),el('span','u',a.ur));
+    if(p.done)t.append(el('span','done','⭐ مکمل'));
+    else if(p.step)t.append(el('span','done','جاری · '+(p.step+1)+'/'+a.sc.length));
+    t.onclick=()=>open(a);g.append(t);
+  });
+}
+function nextIdx(){const i=A.findIndex(a=>!(prog[a.id]&&prog[a.id].done));return i<0?0:i}
+function open(a){
+  cur=a;const p=prog[a.id]||{};
+  step=p.done?0:(p.step||0);ans=p.done?{}:(p.answers||{});finished=false;
+  $('home').classList.add('hide');$('learn').classList.remove('hide');$('home-btn').classList.remove('hide');
+  render();
+}
+function save(){prog[cur.id]={step,answers:ans,done:!!(prog[cur.id]&&prog[cur.id].done)||finished};store.set('saathi-progress',prog)}
+
+function render(){
+  const n=cur.sc.length,card=$('card');card.replaceChildren();
+  $('name').textContent=cur.ic+' '+cur.ur;
+  if(finished){
+    $('count').textContent='🎉';$('fill').style.width='100%';
+    card.append(el('div','stars','⭐⭐⭐'),el('h2','','شاباش! آپ نے مکمل کر لیا'));
+    const ul=el('ul','sum');
+    cur.sc.forEach((s,i)=>{const a=ans[i];if(!a)return;const li=el('li');const m=s.c.find(c=>c[0]===a);li.append(el('div','en',a));if(m)li.append(el('div','tr',m[1]));ul.append(li)});
+    card.append(ul);
+    const say=el('div','ins','اب بغیر دیکھے اونچی آواز میں یہ جملے دہرائیں۔');card.append(say);
+    const b=el('button','btn p listen','🔊 سب سنیں');b.onclick=()=>speak(Object.values(ans).join('. '));card.append(b);
+    $('prev').disabled=false;$('next').textContent=A.indexOf(cur)<A.length-1?'اگلی مہم ←':'ہوم 🏠';return;
+  }
+  const s=cur.sc[step];
+  $('count').textContent=(step+1)+' / '+n;$('fill').style.width=((step+1)/n*100)+'%';
+  const q=el('h2','big en',s.en);card.append(q);
+  const l=el('button','btn p listen','🔊 سنیں');l.onclick=()=>speak(s.en);card.append(l);
+  card.append(el('div','ins',s.ins));
+  const tr=el('p','tr','▸ '+s.ur);card.append(tr);card.append(urBtn(s.ins+'۔ '+s.ur));
+  s.c.forEach(c=>{
+    const b=el('button','choice'+(ans[step]===c[0]?' sel':''));
+    b.append(document.createTextNode(c[0]),el('small','',c[1]));
+    b.onclick=()=>{ans[step]=c[0];save();render();speak(c[0])};card.append(b);
+  });
+  const own=el('button','btn','✎ اپنا جواب لکھیں');const box=el('div','hide');
+  const ta=el('textarea');ta.placeholder='Write your answer in English…';
+  if(ans[step]&&!s.c.some(c=>c[0]===ans[step]))ta.value=ans[step];
+  const use=el('button','btn p','محفوظ کریں');use.style.marginTop='8px';
+  use.onclick=()=>{const v=ta.value.trim();if(!v)return;ans[step]=v;save();render();speak(v)};
+  box.append(ta,use);own.onclick=()=>box.classList.toggle('hide');
+  own.style.marginTop='14px';card.append(own,box);
+  if(ans[step])card.append(el('p','ok','✓ '+ans[step]));
+  $('prev').disabled=step===0;
+  $('next').textContent=step===n-1?'مکمل کریں ✓':'اگلا ←';
+  speak(s.en);
+}
+$('next').onclick=()=>{
+  if(finished){const i=A.indexOf(cur);if(i<A.length-1)open(A[i+1]);else home();return}
+  if(step<cur.sc.length-1){step++;save();render()}
+  else{finished=true;prog[cur.id]={step:0,answers:ans,done:true};store.set('saathi-progress',prog);render()}
+};
+$('prev').onclick=()=>{if(finished){finished=false;step=cur.sc.length-1;render()}else if(step>0){step--;save();render()}};
+$('home-btn').onclick=home;
+// ---- Daily tasks 8 AM – 8 PM: read aloud / choose between 2 English answers / write
+const SET0=[
+{h:8,ic:'☀️',t:'read',en:"Good morning! How are you today?",ur:"صبح بخیر! آج آپ کیسی ہیں؟",ins:"اونچی آواز میں پڑھیں۔"},
+{h:9,ic:'🍵',t:'choose',q:"ناشتے کے وقت چائے مانگیں۔",o:["Can I have some tea, please?","Can I having tea please?"],a:0},
+{h:10,ic:'😊',t:'write',ur:"آج میں خوش ہوں۔",ans:"I am happy today.",ins:"انگریزی میں لکھیں۔"},
+{h:11,ic:'🛍️',t:'read',en:"I am going to the shop.",ur:"میں دکان جا رہی ہوں۔",ins:"سنیں، پھر اونچی آواز میں پڑھیں۔"},
+{h:12,ic:'🍽️',t:'choose',q:"دوپہر ہے، آپ کو بھوک لگی ہے۔",o:["I have hungry.","I am hungry."],a:1},
+{h:13,ic:'🫖',t:'write',ur:"مجھے چائے پسند ہے۔",ans:"I like tea.",ins:"انگریزی میں لکھیں۔"},
+{h:14,ic:'⏰',t:'read',en:"What time is it?",ur:"کیا وقت ہوا ہے؟",ins:"اونچی آواز میں پڑھیں۔"},
+{h:15,ic:'🙏',t:'choose',q:"کسی کا شکریہ ادا کریں۔",o:["Thanks you very much.","Thank you very much."],a:1},
+{h:16,ic:'🏠',t:'write',ur:"میں گھر پر ہوں۔",ans:"I am at home.",ins:"انگریزی میں لکھیں۔"},
+{h:17,ic:'🤝',t:'read',en:"Can you help me, please?",ur:"کیا آپ میری مدد کر سکتے ہیں؟",ins:"سنیں، پھر اونچی آواز میں پڑھیں۔"},
+{h:18,ic:'👋',t:'choose',q:"کسی سے اس کا نام پوچھیں۔",o:["What is your name?","What your name is?"],a:0},
+{h:19,ic:'😴',t:'write',ur:"میں تھکی ہوئی ہوں۔",ans:"I am tired.",ins:"انگریزی میں لکھیں۔"},
+{h:20,ic:'🌙',t:'read',en:"Good night! See you tomorrow.",ur:"شب بخیر! کل ملتے ہیں۔",ins:"اونچی آواز میں پڑھیں۔"}
+];
+const SETS=[SET0,...[[{"h": 8, "ic": "☀️", "t": "read", "en": "Good morning! I am ready for today.", "ur": "صبح بخیر! میں آج کے لیے تیار ہوں۔", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 9, "ic": "🍵", "t": "choose", "q": "ناشتے میں انڈا مانگیں۔", "o": ["I would like an egg, please.", "I would liking an egg, please."], "a": 0}, {"h": 10, "ic": "✍️", "t": "write", "ur": "میں اسکول جا رہی ہوں۔", "ans": "I am going to school.", "ins": "انگریزی میں لکھیں۔"}, {"h": 11, "ic": "🛍️", "t": "read", "en": "Where is the bus stop?", "ur": "بس اسٹاپ کہاں ہے؟", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 12, "ic": "🍽️", "t": "choose", "q": "اپنے لیے پانی مانگیں۔", "o": ["Can I has some water?", "Can I have some water?"], "a": 1}, {"h": 13, "ic": "✍️", "t": "write", "ur": "میرے پاس ایک کتاب ہے۔", "ans": "I have a book.", "ins": "انگریزی میں لکھیں۔"}, {"h": 14, "ic": "⏰", "t": "read", "en": "I would like a cup of coffee.", "ur": "مجھے ایک کپ کافی چاہیے۔", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 15, "ic": "🙏", "t": "choose", "q": "معافی مانگیں۔", "o": ["I am sorry.", "I am sorrying."], "a": 0}, {"h": 16, "ic": "✍️", "t": "write", "ur": "مجھے موسیقی پسند ہے۔", "ans": "I like music.", "ins": "انگریزی میں لکھیں۔"}, {"h": 17, "ic": "🤝", "t": "read", "en": "Excuse me, can you repeat that?", "ur": "معاف کیجیے، کیا آپ دہرا سکتے ہیں؟", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 18, "ic": "👋", "t": "choose", "q": "کسی سے پوچھیں وہ کہاں رہتی ہے۔", "o": ["Where do you live?", "Where you do live?"], "a": 0}, {"h": 19, "ic": "✍️", "t": "write", "ur": "مجھے نیند آ رہی ہے۔", "ans": "I am sleepy.", "ins": "انگریزی میں لکھیں۔"}, {"h": 20, "ic": "🌙", "t": "read", "en": "Thank you for today. Good night!", "ur": "آج کا شکریہ۔ شب بخیر!", "ins": "اونچی آواز میں پڑھیں۔"}], [{"h": 8, "ic": "☀️", "t": "read", "en": "It is a lovely morning.", "ur": "کتنی خوبصورت صبح ہے۔", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 9, "ic": "🍵", "t": "choose", "q": "دودھ مانگیں۔", "o": ["Can I have some milk?", "Can I have some milks?"], "a": 0}, {"h": 10, "ic": "✍️", "t": "write", "ur": "میری ایک بہن ہے۔", "ans": "I have a sister.", "ins": "انگریزی میں لکھیں۔"}, {"h": 11, "ic": "🛍️", "t": "read", "en": "I am walking to the park.", "ur": "میں پارک کی طرف چل رہی ہوں۔", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 12, "ic": "🍽️", "t": "choose", "q": "بتائیں کہ آپ کو پیاس لگی ہے۔", "o": ["I am thirsty.", "I have thirsty."], "a": 0}, {"h": 13, "ic": "✍️", "t": "write", "ur": "مجھے کھانا پسند ہے۔", "ans": "I like food.", "ins": "انگریزی میں لکھیں۔"}, {"h": 14, "ic": "⏰", "t": "read", "en": "How much is this?", "ur": "یہ کتنے کا ہے؟", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 15, "ic": "🙏", "t": "choose", "q": "کسی کو خوش آمدید کہیں۔", "o": ["Welcome at my home to.", "Welcome to my home."], "a": 1}, {"h": 16, "ic": "✍️", "t": "write", "ur": "میں کام کر رہی ہوں۔", "ans": "I am working.", "ins": "انگریزی میں لکھیں۔"}, {"h": 17, "ic": "🤝", "t": "read", "en": "Can I sit here, please?", "ur": "کیا میں یہاں بیٹھ سکتی ہوں؟", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 18, "ic": "👋", "t": "choose", "q": "پوچھیں آپ کیسی ہیں۔", "o": ["How you are?", "How are you?"], "a": 1}, {"h": 19, "ic": "✍️", "t": "write", "ur": "میرا دن اچھا تھا۔", "ans": "I had a good day.", "ins": "انگریزی میں لکھیں۔"}, {"h": 20, "ic": "🌙", "t": "read", "en": "Sleep well. See you tomorrow!", "ur": "اچھی نیند سوئیں۔ کل ملتے ہیں!", "ins": "اونچی آواز میں پڑھیں۔"}], [{"h": 8, "ic": "☀️", "t": "read", "en": "Good morning! Today is a new day.", "ur": "صبح بخیر! آج نیا دن ہے۔", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 9, "ic": "🍵", "t": "choose", "q": "روٹی مانگیں۔", "o": ["Can I have some bread?", "Can I having bread?"], "a": 0}, {"h": 10, "ic": "✍️", "t": "write", "ur": "میں پڑھ رہی ہوں۔", "ans": "I am reading.", "ins": "انگریزی میں لکھیں۔"}, {"h": 11, "ic": "🛍️", "t": "read", "en": "I need a little help.", "ur": "مجھے تھوڑی مدد چاہیے۔", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 12, "ic": "🍽️", "t": "choose", "q": "بتائیں کہ آپ کو سردی لگ رہی ہے۔", "o": ["I have cold am.", "I am cold."], "a": 1}, {"h": 13, "ic": "✍️", "t": "write", "ur": "یہ میرا فون ہے۔", "ans": "This is my phone.", "ins": "انگریزی میں لکھیں۔"}, {"h": 14, "ic": "⏰", "t": "read", "en": "Where is the toilet?", "ur": "ٹوائلٹ کہاں ہے؟", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 15, "ic": "🙏", "t": "choose", "q": "بتائیں آپ کو سمجھ نہیں آیا۔", "o": ["I don't understand.", "I no understand not."], "a": 0}, {"h": 16, "ic": "✍️", "t": "write", "ur": "مجھے بچے پسند ہیں۔", "ans": "I like children.", "ins": "انگریزی میں لکھیں۔"}, {"h": 17, "ic": "🤝", "t": "read", "en": "Can I pay by card?", "ur": "کیا میں کارڈ سے ادا کر سکتی ہوں؟", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 18, "ic": "👋", "t": "choose", "q": "پوچھیں اسٹیشن کہاں ہے۔", "o": ["Where the station is?", "Where is the station?"], "a": 1}, {"h": 19, "ic": "✍️", "t": "write", "ur": "میں سونے جا رہی ہوں۔", "ans": "I am going to sleep.", "ins": "انگریزی میں لکھیں۔"}, {"h": 20, "ic": "🌙", "t": "read", "en": "I did well today. Good night!", "ur": "آج میں نے اچھا کیا۔ شب بخیر!", "ins": "اونچی آواز میں پڑھیں۔"}], [{"h": 8, "ic": "☀️", "t": "read", "en": "Good morning! Let's start.", "ur": "صبح بخیر! شروع کرتے ہیں۔", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 9, "ic": "🍵", "t": "choose", "q": "جوس مانگیں۔", "o": ["Can I have some juice?", "Can I have some juices?"], "a": 0}, {"h": 10, "ic": "✍️", "t": "write", "ur": "میں گھر جا رہی ہوں۔", "ans": "I am going home.", "ins": "انگریزی میں لکھیں۔"}, {"h": 11, "ic": "🛍️", "t": "read", "en": "I am at the market.", "ur": "میں بازار میں ہوں۔", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 12, "ic": "🍽️", "t": "choose", "q": "بتائیں آپ تھکی ہوئی ہیں۔", "o": ["I tired am.", "I am tired."], "a": 1}, {"h": 13, "ic": "✍️", "t": "write", "ur": "مجھے پھل پسند ہیں۔", "ans": "I like fruit.", "ins": "انگریزی میں لکھیں۔"}, {"h": 14, "ic": "⏰", "t": "read", "en": "What is your name?", "ur": "آپ کا نام کیا ہے؟", "ins": "اونچی آواز میں پڑھیں۔"}, {"h": 15, "ic": "🙏", "t": "choose", "q": "کسی کو الوداع کہیں۔", "o": ["See you later!", "See you lately!"], "a": 0}, {"h": 16, "ic": "✍️", "t": "write", "ur": "میں سبزی خرید رہی ہوں۔", "ans": "I am buying vegetables.", "ins": "انگریزی میں لکھیں۔"}, {"h": 17, "ic": "🤝", "t": "read", "en": "I don't know. Can you help?", "ur": "مجھے نہیں معلوم۔ کیا آپ مدد کر سکتے ہیں؟", "ins": "سنیں، پھر اونچی آواز میں پڑھیں۔"}, {"h": 18, "ic": "👋", "t": "choose", "q": "پوچھیں کتنے بجے ہیں۔", "o": ["What time it is?", "What time is it?"], "a": 1}, {"h": 19, "ic": "✍️", "t": "write", "ur": "آج میں نے انگریزی سیکھی۔", "ans": "I learned English today.", "ins": "انگریزی میں لکھیں۔"}, {"h": 20, "ic": "🌙", "t": "read", "en": "I am proud of myself. Good night!", "ur": "مجھے اپنے آپ پر فخر ہے۔ شب بخیر!", "ins": "اونچی آواز میں پڑھیں۔"}]]];
+const setIdx=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%SETS.length};
+let D=SETS[setIdx()];
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function dget(){let x=store.get('saathi-daily',null);if(!x||x.date!==dayKey()){x={date:dayKey(),done:{}};store.set('saathi-daily',x)}return x}
+function dDone(){return Object.keys(dget().done).length}
+function hlabel(h){return (h>12?h-12:h)+':00 '+(h<12?'AM':'PM')}
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+let di=0;
+function openDaily(){
+  D=SETS[setIdx()];
+  di=Math.min(12,Math.max(0,new Date().getHours()-8));
+  $('home').classList.add('hide');$('learn').classList.add('hide');
+  $('daily').classList.remove('hide');$('daily').style.display='flex';$('home-btn').classList.remove('hide');
+  renderD();
+}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function streak(){const days=store.get('saathi-streak',[]);const d=new Date();if(!days.includes(iso(d)))d.setDate(d.getDate()-1);let n=0;while(days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function stars(){const t=store.get('saathi-stats',{tasks:0}).tasks;const a=A.filter(x=>prog[x.id]&&prog[x.id].done).length;return t+a*5}
+function showStats(){$('stats').textContent='🔥 '+streak()+' دن   ⭐ '+stars()}
+function markDone(){
+  const x=dget();if(x.done[di])return;
+  x.done[di]=1;store.set('saathi-daily',x);
+  const st=store.get('saathi-stats',{tasks:0});st.tasks++;store.set('saathi-stats',st);
+  if(Object.keys(x.done).length===5){
+    const days=store.get('saathi-streak',[]);if(!days.includes(iso(new Date()))){days.push(iso(new Date()));store.set('saathi-streak',days.slice(-400))}
+    toast('🔥 شاباش! آج کی لکیر مکمل — '+streak()+' دن مسلسل');
+  }
+}
+function renderD(){
+  const x=dget(),t=D[di],card=$('dcard');card.replaceChildren();
+  $('dcount').textContent=dDone()+' / 13';$('dfill').style.width=(dDone()/13*100)+'%';
+  const dots=$('dots');dots.replaceChildren();
+  D.forEach((d,i)=>{const b=el('button','dot'+(i===di?' cur':'')+(x.done[i]?' ok':''),String(d.h>12?d.h-12:d.h));b.onclick=()=>{di=i;renderD()};dots.append(b)});
+  card.append(el('div','hr en',t.ic+' '+hlabel(t.h)));
+  const ok=()=>{markDone();renderD2()};
+  function renderD2(){renderD()}
+  if(t.t==='read'){
+    card.append(el('div','ins',t.ins),el('h2','big en',t.en));
+    const l=el('button','btn p listen','🔊 سنیں');l.onclick=()=>speak(t.en);card.append(l);
+    card.append(el('p','tr','▸ '+t.ur));card.append(urBtn(t.ins+' '+t.ur));
+    if(x.done[di])card.append(el('p','ok','✓ مکمل'));
+    else{const b=el('button','btn p','✓ میں نے پڑھ لیا');b.style.marginTop='14px';b.onclick=ok;card.append(b)}
+  }else if(t.t==='choose'){
+    card.append(el('div','q',t.q),el('div','ins','صحیح انگریزی جملہ چنیں۔'),urBtn(t.q+' صحیح انگریزی جملہ چنیں۔'));
+    const msg=el('p','bad','');
+    t.o.forEach((o,i)=>{
+      const b=el('button','choice'+(x.done[di]&&i===t.a?' sel':''),o);
+      b.onclick=()=>{if(i===t.a){speak(o);if(!x.done[di])ok();else renderD()}else{msg.textContent='دوبارہ کوشش کریں';speak(t.o[t.a])}};
+      card.append(b);
+    });
+    card.append(msg);
+    if(x.done[di])card.append(el('p','ok','✓ شاباش!'));
+  }else{
+    card.append(el('div','q',t.ur),el('div','ins',t.ins),urBtn(t.ur+' '+t.ins));
+    const ta=el('textarea');ta.placeholder='Write in English…';card.append(ta);
+    const msg=el('p','bad','');let tries=0;
+    const chk=el('button','btn p','جانچیں');chk.style.marginTop='10px';
+    chk.onclick=()=>{if(norm(ta.value)===norm(t.ans)||norm(ta.value)===norm(t.ans.replace(' today',''))){speak(t.ans);ok()}else{tries++;msg.textContent=tries>1?'جواب: '+t.ans:'دوبارہ کوشش کریں';if(tries>1)speak(t.ans)}};
+    card.append(chk,msg);
+    if(x.done[di])card.append(el('p','ok','✓ '+t.ans));
+  }
+  $('dprev').disabled=di===0;
+  $('dnext').textContent=di===12?'ہوم 🏠':'اگلا ←';
+}
+$('dnext').onclick=()=>{if(di<12){di++;renderD()}else home()};
+$('dprev').onclick=()=>{if(di>0){di--;renderD()}};
+
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+let ip=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone())$('install').classList.add('hide');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
+addEventListener('appinstalled',()=>$('install').classList.add('hide'));
+$('install').onclick=async()=>{
+  if(ip){ip.prompt();await ip.userChoice;ip=null;return}
+  if(location.protocol==='file:'){toast('انسٹال کے لیے فائلیں ویب سائٹ (HTTPS) پر رکھیں، پھر لنک کھولیں۔');return}
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  toast(ios?'Safari میں Share دبائیں، پھر ”Add to Home Screen“ چنیں۔':'براؤزر مینو (⋮) کھولیں اور ”Install app“ یا ”Add to Home screen“ چنیں۔');
+};
+if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+home();
+</script>
+</body>
+</html>
